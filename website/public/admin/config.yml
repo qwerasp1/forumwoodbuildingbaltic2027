@@ -1,0 +1,267 @@
+# ============================================================================
+#  Decap CMS — content editor for the FWBB 2027 website
+#  Admin panel:  https://<your-vercel-domain>/admin
+#  Login:        "Login with GitHub" (only accounts with repo access)
+# ----------------------------------------------------------------------------
+#  ONE-TIME SETUP (all free, ~15 minutes):
+#
+#  1. GitHub → Settings → Developer settings → OAuth Apps → New OAuth App
+#       Application name:          FWBB 2027 CMS
+#       Homepage URL:              https://<your-vercel-domain>
+#       Authorization callback URL: https://<your-vercel-domain>/api/callback
+#     Copy the generated "Client ID" and create a "Client secret".
+#
+#  2. Vercel → your project → Settings → Environment Variables, add:
+#       OAUTH_GITHUB_CLIENT_ID      = <Client ID>
+#       OAUTH_GITHUB_CLIENT_SECRET  = <Client secret>
+#     (Apply to Production, Preview and Development.) Then redeploy.
+#
+#  3. Replace every  https://REPLACE-WITH-YOUR-VERCEL-DOMAIN  below with your
+#     real domain (e.g. https://fwbb2027.vercel.app) and commit.
+#
+#  Editing afterwards: open /admin → Login with GitHub → pick English or
+#  Estonian → change text → Save. Decap commits to GitHub and Vercel
+#  redeploys the site automatically. The public site UI is never affected.
+# ============================================================================
+
+backend:
+  name: github
+  repo: qwerasp1/forumwoodbuildingbaltic2027
+  branch: main
+  base_url: https://www.forumwoodbaltic.com
+  auth_endpoint: api/auth
+
+site_url: https://www.forumwoodbaltic.com
+display_url: https://www.forumwoodbaltic.com
+logo_url: /favicon.png
+publish_mode: simple
+
+# CMS image uploads are committed here and served from /uploads.
+media_folder: "website/public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: site
+    label: Website text
+    files:
+      # ---------------------------------------------------------------- English
+      - name: en
+        label: English
+        file: website/src/content/en.json
+        fields:
+          - label: Hero
+            name: hero
+            widget: object
+            fields:
+              - { label: Intro line, name: theme, widget: text }
+          - label: About
+            name: about
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Paragraph — start, name: leadA, widget: text }
+              - { label: Paragraph — bold part, name: leadBold, widget: string }
+              - { label: Paragraph — end, name: leadB, widget: text }
+              - { label: Theme — start, name: themeA, widget: text }
+              - { label: Theme — bold part, name: themeBold, widget: string }
+              - { label: Theme — end, name: themeB, widget: text }
+          - label: Program
+            name: program
+            widget: object
+            fields:
+              - { label: Intro, name: sub, widget: text }
+              - { label: CPD notice, name: cpd, widget: string }
+              - { label: Footer notice, name: notice, widget: text }
+              - label: Days
+                name: days
+                widget: list
+                fields:
+                  - { label: Day heading, name: full, widget: string }
+                  - label: Slots
+                    name: slots
+                    widget: list
+                    fields:
+                      - { label: Time, name: time, widget: string }
+                      - { label: Title, name: title, widget: string }
+                      - { label: Type, name: type, widget: select, options: [session, social, tour, logistics] }
+                      - { label: Note, name: note, widget: text, required: false }
+                      - { label: Show tour photo, name: photo, widget: boolean, required: false, default: false }
+                      - { label: Parallel heading override (leave empty to hide), name: parallelLabel, widget: string, required: false }
+                      - label: Talks (single track)
+                        name: items
+                        widget: list
+                        required: false
+                        fields:
+                          - { label: Time, name: time, widget: string }
+                          - { label: Text, name: text, widget: text }
+                      - label: Parallel tracks
+                        name: parallel
+                        widget: list
+                        required: false
+                        fields:
+                          - { label: Track name (incl. chair), name: name, widget: string }
+                          - { label: Topics, name: topics, widget: list, field: { label: Topic, name: topic, widget: text } }
+          - label: Speakers
+            name: speakers
+            widget: object
+            fields:
+              - { label: Intro, name: sub, widget: text }
+              - { label: Topics, name: topics, widget: list, field: { label: Topic, name: topic, widget: string } }
+          - label: Exhibition
+            name: exhibition
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Lead paragraph, name: lead, widget: text }
+              - { label: Quote, name: quote, widget: text }
+              - { label: CTA title, name: ctaTitle, widget: string }
+              - { label: CTA body, name: ctaBody, widget: text }
+          - label: Registration
+            name: registration
+            widget: object
+            fields:
+              - { label: Intro, name: sub, widget: text }
+              - { label: CTA body, name: ctaBody, widget: text }
+              - { label: Payment note (continuation), name: payB, widget: text }
+          - label: Destination
+            name: destination
+            widget: object
+            fields:
+              - { label: Intro, name: sub, widget: text }
+              - label: Highlights
+                name: highlights
+                widget: list
+                fields:
+                  - { label: Tag, name: tag, widget: string }
+                  - { label: Title, name: title, widget: string }
+                  - { label: Body, name: body, widget: text }
+              - label: Getting to Tallinn
+                name: transport
+                widget: list
+                fields:
+                  - { label: Tag, name: label, widget: string }
+                  - { label: Title, name: title, widget: string }
+                  - { label: Body, name: body, widget: text }
+              - { label: Venue description, name: venueBody, widget: text }
+              - { label: Accommodation (start), name: accommodationA, widget: text }
+          - label: Contact
+            name: contact
+            widget: object
+            fields:
+              - { label: Intro, name: sub, widget: text }
+          - label: Footer
+            name: footer
+            widget: object
+            fields:
+              - { label: Tagline, name: tagline, widget: string }
+
+      # --------------------------------------------------------------- Estonian
+      - name: et
+        label: Eesti
+        file: website/src/content/et.json
+        fields:
+          - label: Hero
+            name: hero
+            widget: object
+            fields:
+              - { label: Sissejuhatav rida, name: theme, widget: text }
+          - label: Konverentsist
+            name: about
+            widget: object
+            fields:
+              - { label: Pealkiri, name: title, widget: string }
+              - { label: Lõik — algus, name: leadA, widget: text }
+              - { label: Lõik — rasvane osa, name: leadBold, widget: string }
+              - { label: Lõik — lõpp, name: leadB, widget: text }
+              - { label: Teema — algus, name: themeA, widget: text }
+              - { label: Teema — rasvane osa, name: themeBold, widget: string }
+              - { label: Teema — lõpp, name: themeB, widget: text }
+          - label: Programm
+            name: program
+            widget: object
+            fields:
+              - { label: Sissejuhatus, name: sub, widget: text }
+              - { label: CPD teade, name: cpd, widget: string }
+              - { label: Jaluse teade, name: notice, widget: text }
+              - label: Päevad
+                name: days
+                widget: list
+                fields:
+                  - { label: Päeva pealkiri, name: full, widget: string }
+                  - label: Ajavahemikud
+                    name: slots
+                    widget: list
+                    fields:
+                      - { label: Kellaaeg, name: time, widget: string }
+                      - { label: Pealkiri, name: title, widget: string }
+                      - { label: Tüüp, name: type, widget: select, options: [session, social, tour, logistics] }
+                      - { label: Märkus, name: note, widget: text, required: false }
+                      - { label: Näita ekskursiooni fotot, name: photo, widget: boolean, required: false, default: false }
+                      - { label: Paralleelsessiooni pealkiri (tühi = peidetud), name: parallelLabel, widget: string, required: false }
+                      - label: Ettekanded (üks rada)
+                        name: items
+                        widget: list
+                        required: false
+                        fields:
+                          - { label: Kellaaeg, name: time, widget: string }
+                          - { label: Tekst, name: text, widget: text }
+                      - label: Paralleelsed rajad
+                        name: parallel
+                        widget: list
+                        required: false
+                        fields:
+                          - { label: Raja nimi (sh juhataja), name: name, widget: string }
+                          - { label: Teemad, name: topics, widget: list, field: { label: Teema, name: topic, widget: text } }
+          - label: Esinejad
+            name: speakers
+            widget: object
+            fields:
+              - { label: Sissejuhatus, name: sub, widget: text }
+              - { label: Teemad, name: topics, widget: list, field: { label: Teema, name: topic, widget: string } }
+          - label: Näitus
+            name: exhibition
+            widget: object
+            fields:
+              - { label: Pealkiri, name: title, widget: string }
+              - { label: Sissejuhatav lõik, name: lead, widget: text }
+              - { label: Tsitaat, name: quote, widget: text }
+              - { label: CTA pealkiri, name: ctaTitle, widget: string }
+              - { label: CTA sisu, name: ctaBody, widget: text }
+          - label: Registreerimine
+            name: registration
+            widget: object
+            fields:
+              - { label: Sissejuhatus, name: sub, widget: text }
+              - { label: CTA sisu, name: ctaBody, widget: text }
+              - { label: Makseteade (jätk), name: payB, widget: text }
+          - label: Sihtkoht
+            name: destination
+            widget: object
+            fields:
+              - { label: Sissejuhatus, name: sub, widget: text }
+              - label: Esiletõstetud
+                name: highlights
+                widget: list
+                fields:
+                  - { label: Silt, name: tag, widget: string }
+                  - { label: Pealkiri, name: title, widget: string }
+                  - { label: Sisu, name: body, widget: text }
+              - label: Kuidas Tallinna jõuda
+                name: transport
+                widget: list
+                fields:
+                  - { label: Silt, name: label, widget: string }
+                  - { label: Pealkiri, name: title, widget: string }
+                  - { label: Sisu, name: body, widget: text }
+              - { label: Toimumiskoha kirjeldus, name: venueBody, widget: text }
+              - { label: Majutus (algus), name: accommodationA, widget: text }
+          - label: Kontakt
+            name: contact
+            widget: object
+            fields:
+              - { label: Sissejuhatus, name: sub, widget: text }
+          - label: Jalus
+            name: footer
+            widget: object
+            fields:
+              - { label: Motto, name: tagline, widget: string }

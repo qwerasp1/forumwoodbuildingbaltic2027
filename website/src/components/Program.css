@@ -1,6 +1,19 @@
 .prog__title { font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 900; color: var(--ink); margin-bottom: 0.75rem; }
 .prog__sub   { font-size: 1rem; color: var(--mid); max-width: 640px; margin-bottom: 2.5rem; line-height: 1.7; }
 
+/* CPD notice — sits right before the program */
+.prog__cpd {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+  background: rgba(201, 212, 1, 0.12);
+  border-left: 3px solid var(--brand);
+  padding: 0.7rem 1.1rem;
+  margin-bottom: 2.5rem;
+  line-height: 1.5;
+}
+
 /* Panel — liquid glass */
 .prog__panel {
   padding: 0;
@@ -71,6 +84,34 @@
   font-size: 0.82rem;
   color: var(--mid);
   font-weight: 300;
+  line-height: 1.5;
+}
+
+/* Single-track talk list within a session slot */
+.prog__items {
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.prog__item {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+.prog__item-time {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.prog__item-text {
+  font-size: 0.82rem;
+  color: var(--mid);
   line-height: 1.5;
 }
 
@@ -182,4 +223,5 @@
   .prog__badge { align-self: flex-start; }
   .prog__tour-photo { height: 160px; }
   .prog__parallel-grid { grid-template-columns: 1fr; }
+  .prog__item { grid-template-columns: 1fr; gap: 0.1rem; }
 }

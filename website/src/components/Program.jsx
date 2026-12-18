@@ -6,13 +6,17 @@ const INK = [34, 34, 34];
 const MID = [85, 85, 85];
 const MUTED = [136, 136, 136];
 
+/* Heading shown above a slot's parallel tracks (per-slot override allowed). */
+const parallelLabel = (slot, P) => (slot.parallelLabel !== undefined ? slot.parallelLabel : P.parallelHeading);
+
 /* Flatten a slot's parallel sessions into printable lines. */
 function parallelLines(slot, P) {
   if (!slot.parallel?.length) return [];
+  const heading = parallelLabel(slot, P);
   const hasTopics = slot.parallel.some(t => t.topics?.length);
-  if (!hasTopics) return [{ text: `${P.parallelHeading}: ${P.parallelTba}`, style: 'muted' }];
+  if (!hasTopics) return heading ? [{ text: `${heading}: ${P.parallelTba}`, style: 'muted' }] : [];
 
-  const lines = [{ text: P.parallelHeading, style: 'label' }];
+  const lines = heading ? [{ text: heading, style: 'label' }] : [];
   slot.parallel.forEach(track => {
     if (track.name) lines.push({ text: track.name, style: 'label' });
     (track.topics ?? []).forEach(t => lines.push({ text: `•  ${t}`, style: 'muted' }));
@@ -88,8 +92,10 @@ async function downloadProgramPdf(P) {
     d.slots.forEach((slot) => {
       const titleLines = doc.splitTextToSize(slot.title, textW);
       const noteLines = slot.note ? doc.splitTextToSize(slot.note, textW) : [];
+      const itemLines = (slot.items ?? []).map(it => ({ text: `${it.time}   ${it.text}`, style: 'muted' }));
       const details = [
         ...noteLines.map(t => ({ text: t, style: 'muted' })),
+        ...itemLines,
         ...parallelLines(slot, P),
       ].map(l => ({ ...l, lines: doc.splitTextToSize(l.text, textW) }));
 
@@ -159,6 +165,7 @@ export default function Program() {
         <h2 className="prog__title">{P.title}</h2>
         <div className="brand-line" />
         <p className="prog__sub">{P.sub}</p>
+        <p className="prog__cpd">{P.cpd}</p>
 
         {/* Day panels — sequential, no tabs */}
         {P.days.map((d) => (
@@ -172,9 +179,22 @@ export default function Program() {
                     <span className="prog__slot-title">{slot.title}</span>
                     {slot.note && <span className="prog__slot-note">{slot.note}</span>}
 
+                    {slot.items && (
+                      <ul className="prog__items">
+                        {slot.items.map((it, k) => (
+                          <li key={k} className="prog__item">
+                            <span className="prog__item-time">{it.time}</span>
+                            <span className="prog__item-text">{it.text}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
                     {slot.parallel && (
                       <div className="prog__parallel">
-                        <span className="prog__parallel-heading">{P.parallelHeading}</span>
+                        {parallelLabel(slot, P) && (
+                          <span className="prog__parallel-heading">{parallelLabel(slot, P)}</span>
+                        )}
                         {slot.parallel.some(t => t.topics?.length) ? (
                           <div className="prog__parallel-grid">
                             {slot.parallel.map((track, k) => (

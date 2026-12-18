@@ -1,0 +1,193 @@
+{
+  "hero": {
+    "theme": "Integrated design — where engineering and architecture push the boundaries of timber construction"
+  },
+  "about": {
+    "title": "The leading timber construction conference in the Baltic Sea region",
+    "leadA": "Forum Wood Building Baltic (FWBB) covers design for manufacturing and assembly, building physics, energy performance, fire safety, and timber structures. It is part of the international ",
+    "leadBold": "Forum Holzbau",
+    "leadB": " organisation — a platform of leading universities for knowledge and technology transfer in timber construction, established over 28 years ago.",
+    "themeA": "The overarching theme of FWBB 2027 is ",
+    "themeBold": "Integrated Design",
+    "themeB": " — where engineering and architecture cooperate to push the boundaries of what is possible in timber construction."
+  },
+  "program": {
+    "sub": "Two days of keynotes, technical sessions, exhibitions and networking at Tallinn Creative Hub (Kultuurikatel).",
+    "cpd": "Attending the FWBB2027 gives 20 CPD (Continuing Professional Development) Credits",
+    "notice": "All conference sessions take place at Tallinn Creative Hub (Kultuurikatel), Kursi 3, Tallinn. The pre-conference tour departs from the same venue.",
+    "days": [
+      {
+        "full": "Monday, 1 February 2027",
+        "slots": [
+          { "time": "08:00 – 13:00", "title": "Exhibition Setup", "type": "logistics" },
+          {
+            "time": "10:00 – 13:00",
+            "title": "Pre-Conference Tour — Loodusmaja \"Taru\", Tallinn",
+            "type": "tour",
+            "note": "TARU — one of Europe’s most ambitious timber construction projects and the largest wooden building in Estonia. Guided tour with PhD Jüri Rass. The building houses the Estonian Museum of Natural History and agencies of the Ministry of Climate. Design: Kavakava Arhitektid. General contractor: Nordecon. Meeting point: Tallinn Creative Hub.",
+            "photo": true
+          },
+          { "time": "13:00 – 13:45", "title": "Registration, Welcome Coffee & Exhibition Opening", "type": "logistics" },
+          {
+            "time": "13:45 – 15:45",
+            "title": "Keynote Session — Cauldron Hall",
+            "type": "session",
+            "note": "Plenary session.",
+            "items": [
+              { "time": "13:45 – 14:00", "text": "Opening by the organizers" },
+              { "time": "14:00 – 14:45", "text": "Robotics in woodhouse engineering. PhD Tom Svilans, Royal Danish Academy of Fine Arts, Denmark" },
+              { "time": "14:45 – 15:30", "text": "Hygrothermal performance of timber frame building envelope structures. Prof. Juha Vinha, Tampere University, Finland" },
+              { "time": "15:30 – 15:45", "text": "Discussion & Questions" }
+            ]
+          },
+          { "time": "15:45 – 16:30", "title": "Tea & Coffee Break, Poster Discussion & Exhibition", "type": "logistics" },
+          {
+            "time": "16:30 – 18:00",
+            "title": "Parallel Sessions",
+            "type": "session",
+            "note": "Cauldron Hall · Small Hall",
+            "parallelLabel": "",
+            "parallel": [
+              {
+                "name": "Innovation in architecture · Chair: Anna Tommingas",
+                "topics": [
+                  "16:30 – 17:00 · Integrated design: new possibilities in timber architecture. Adam Orliski, Bollinger + Grohmann",
+                  "17:00 – 17:30 · Innovation in Estonian architecture and construction. Prof. Jürgen Einpaul",
+                  "17:30 – 18:00 · How national LCA rules influence the environmental assessment of timber buildings: a comparison with practical examples. Anni Oviir"
+                ]
+              },
+              {
+                "name": "Woodhouse industry · Chair: Liutauras Nekrosius",
+                "topics": [
+                  "16:30 – 17:00 · General contractor’s experience with timber construction. Lauri Tuulberg, Welement",
+                  "17:00 – 17:30 · Timber5G. Prof. Alar Kuusik, Tallinn University of Technology, Estonia",
+                  "17:30 – 18:00 · Timber-frame construction: from tradition to the future. Prof. Wolfgang Winter, Vienna University of Technology, Austria"
+                ]
+              }
+            ]
+          },
+          { "time": "18:00 – 18:10", "title": "Discussion & Questions, Posters", "type": "logistics" },
+          { "time": "18:10 – 22:30", "title": "Aperitif & Conference Dinner — Cauldron Hall", "type": "social" }
+        ]
+      },
+      {
+        "full": "Tuesday, 2 February 2027",
+        "slots": [
+          { "time": "08:30 – 09:00", "title": "Welcome Coffee & Opening of the Indoor Exhibition", "type": "logistics" },
+          {
+            "time": "09:00 – 10:30",
+            "title": "Parallel Sessions",
+            "type": "session",
+            "note": "Cauldron Hall · Small Hall",
+            "parallelLabel": "",
+            "parallel": [
+              {
+                "name": "Eurocode 5 design · Chair: Alar Just",
+                "topics": [
+                  "09:00 – 09:30 · Eurocode 5 – the 2nd Generation. Dr. Jörg Schänzlin, University of Applied Sciences Biberach, Germany",
+                  "09:30 – 10:00 · Timber Structures. Dr. Robert Jockwer, TUD Dresden University of Technology, Germany / Tomi Toratti",
+                  "10:00 – 10:30 · Connections in Fire. Prof. Dr. Alar Just, Tallinn University of Technology, Estonia; Prof. Dr. Andrea Frangi, ETH Zurich, Switzerland"
+                ]
+              },
+              {
+                "name": "Public buildings · Chair: Antra Viļuma",
+                "topics": [
+                  "09:00 – 09:30 · From Early CLT Projects to ZEB Laboratory: Timber Construction and Research in Trondheim. PhD Lars Gullbrekken, SINTEF, Norway",
+                  "09:30 – 10:00 · Use of Wood in Prisons. Dr. Karin Sandberg, RISE, Sweden",
+                  "10:00 – 10:30 · The new moisture safety standard — view of the construction of a timber building. PhD Kristo Kalbe, Tallinn University of Technology, Estonia"
+                ]
+              }
+            ]
+          },
+          { "time": "10:30 – 10:45", "title": "Discussion & Questions, Posters", "type": "logistics" },
+          { "time": "10:45 – 11:30", "title": "Tea & Coffee Break & Exhibition", "type": "logistics" },
+          {
+            "time": "11:30 – 13:10",
+            "title": "Parallel Sessions",
+            "type": "session",
+            "note": "Cauldron Hall · Small Hall",
+            "parallelLabel": "",
+            "parallel": [
+              {
+                "name": "Fire and water damages · Chair: Alar Just",
+                "topics": [
+                  "11:30 – 12:00 · The impact of wildfires, their ignition, behaviour and consequences to society. PhD Johan Sjöström, RISE, Sweden",
+                  "12:00 – 12:30 · Dealing with the aftermath of a fire. Prof. Robert McNamee, Linnaeus University, Sweden",
+                  "12:30 – 13:00 · Insurance cases in wooden buildings: approaches to assessing building damage and its causes. PhD Olof Mundt-Petersen, Swedish Federation of Wood and Furniture Industry / Lund University, Sweden"
+                ]
+              },
+              {
+                "name": "Valorisation of underused wood · Chair: Anna Tommingas",
+                "topics": [
+                  "11:30 – 12:00 · Residues, demolition wood. PhD Sille Pihkak, Estonian Academy of Arts, Estonia",
+                  "12:00 – 12:30 · Puuster. PhD Siim Pikker, University of Tartu, Estonia",
+                  "12:30 – 13:00 · Valorisation of underused wood. Prof. Alar Just, Tallinn University of Technology"
+                ]
+              }
+            ]
+          },
+          { "time": "13:00 – 13:10", "title": "Discussion & Questions, Posters", "type": "logistics" },
+          { "time": "13:10 – 14:00", "title": "Lunch & Exhibition", "type": "logistics" },
+          {
+            "time": "14:00 – 16:00",
+            "title": "Plenary Session — Case Study, Cauldron Hall",
+            "type": "session",
+            "note": "Session Chair: Anna Tommingas",
+            "items": [
+              { "time": "14:00 – 14:30", "text": "The first mass timber high-rise building in Estonia – Tartu mnt 84B. Margit Aule, LUMIA Architects, DMT Insenerid OÜ" },
+              { "time": "14:30 – 15:00", "text": "Deep renovation of heritage building. Prof. Targo Kalamees, Tallinn University of Technology; Arch. Karmo Tõra, ROK-Projekt, Estonia" },
+              { "time": "15:00 – 15:45", "text": "The rebirth of Notre Dame: roof structure restoration. Gaëtan Genes" },
+              { "time": "15:45 – 16:00", "text": "Conclusion and outlook" }
+            ]
+          },
+          { "time": "16:30 – 20:00", "title": "Exhibition Dismantling", "type": "logistics" }
+        ]
+      }
+    ]
+  },
+  "speakers": {
+    "sub": "The full speaker lineup will be announced in due course. Below are confirmed keynote speakers.",
+    "topics": [
+      "Integrated Design in Timber Construction",
+      "Innovation in Wood Building Technology",
+      "Sustainable Timber Architecture"
+    ]
+  },
+  "exhibition": {
+    "title": "Show Your Work to the Industry",
+    "lead": "The 8th Forum Wood Building Baltic includes an accompanying exhibition of selected companies at the forefront of timber construction. The aim is to bridge the academic world with practice — presenting the latest international developments to an audience of architects, engineers, contractors, housing organisations, planners, manufacturers and urban designers.",
+    "quote": "Timber is the building material of the future — that will be addressed in this important conference.",
+    "ctaTitle": "Reserve Your Space",
+    "ctaBody": "Companies interested in exhibiting are welcome to submit a request to Hugo Karre at Forum Holzbau International."
+  },
+  "registration": {
+    "sub": "All rates include 24% local VAT. Registration is open via Fienta Ticketing.",
+    "ctaBody": "Secure your place via Fienta. Instant confirmation and invoice included.",
+    "payB": ". Invoices — both e-invoice and PDF — are issued automatically. Delegates also receive a Tallinn public transport pass (pending final confirmation) for 30 Jan – 5 Feb 2027."
+  },
+  "destination": {
+    "sub": "A UNESCO-listed medieval capital combined with cutting-edge digital innovation — the perfect setting for an international conference.",
+    "highlights": [
+      { "tag": "Heritage", "title": "UNESCO Old Town", "body": "A medieval gem and UNESCO World Heritage Site, just steps from the venue." },
+      { "tag": "Culture", "title": "Kadriorg District", "body": "Imperial palaces, lush parks and KUMU — Estonia's premier art institution." },
+      { "tag": "Design", "title": "Kalamaja Quarter", "body": "Bohemian neighbourhood famous for its colourful wooden architecture." },
+      { "tag": "Food", "title": "Culinary Scene", "body": "A thriving restaurant culture from traditional Estonian fare to world-class fine dining." },
+      { "tag": "Digital", "title": "Most Digital Nation", "body": "Estonia leads Europe in digital governance — fast Wi-Fi everywhere, e-residency available." },
+      { "tag": "Winter", "title": "February in Tallinn", "body": "Snow-dusted cobblestones, cosy bars and crisp Baltic air — the city is magical in winter." }
+    ],
+    "transport": [
+      { "label": "Plane", "title": "By Plane", "body": "Lennart Meri Tallinn Airport — just 4 km from the city centre. Named the most enjoyable airport in Europe by ACI in 2025. A direct tram to the venue opens in 2027." },
+      { "label": "Ferry", "title": "By Ferry", "body": "Regular connections to Helsinki (from 2 h, several daily) and Stockholm (overnight). The passenger port is approx. 1 km from Kultuurikatel." },
+      { "label": "Bus", "title": "By Bus & Car", "body": "International bus routes serve Tallinn Central Bus Station. The city is also accessible by car from Riga, Vilnius, and Helsinki via ferry." },
+      { "label": "Tram", "title": "Public Transport", "body": "Delegates receive FREE public transport passes Jan 30 – Feb 5, 2027, supported by the City of Tallinn. A new tram line from the airport opens in 2027." }
+    ],
+    "venueBody": "A multifunctional creative centre within walking distance of the Old Town and most city-centre hotels. Well-served by public transport and directly connected to the new 2027 tram line.",
+    "accommodationA": "Special hotel rates have been negotiated for 30 January – 5 February 2027. Details will be published closer to the event. Most conference hotels are within walking distance of the venue. More inspiration at "
+  },
+  "contact": {
+    "sub": "Reach the relevant team for program, exhibition or organisational enquiries."
+  },
+  "footer": {
+    "tagline": "8th Forum Wood Building Baltic · 1–2 February 2027 · Tallinn, Estonia"
+  }
+}

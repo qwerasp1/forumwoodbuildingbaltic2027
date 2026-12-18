@@ -1,5 +1,11 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
+/* Editable long-form text blocks, managed via the Decap CMS at /admin.
+   They are deep-merged over the built-in defaults below, so editing them here
+   (or in the CMS) changes the copy without touching any component. */
+import enContent from './content/en.json';
+import etContent from './content/et.json';
+
 export const LANGUAGES = [
   { code: 'en', label: 'ENG', htmlLang: 'en', title: 'English' },
   { code: 'et', label: 'EST', htmlLang: 'et', title: 'Eesti' },
@@ -91,7 +97,8 @@ const en = {
   program: {
     label: 'Schedule',
     title: 'Conference Program',
-    sub: 'Two days of keynotes, technical sessions, exhibitions and networking at Tallinn Creative Hub (Kultuurikatel). Full speaker program to be announced closer to the event.',
+    sub: 'Two days of keynotes, technical sessions, exhibitions and networking at Tallinn Creative Hub (Kultuurikatel).',
+    cpd: 'Attending the FWBB2027 gives 20 CPD (Continuing Professional Development) Credits',
     badge: { session: 'Session', social: 'Social', tour: 'Tour' },
     parallelHeading: 'Parallel sessions',
     parallelTba: 'Topics to be announced',
@@ -109,23 +116,84 @@ const en = {
         slots: [
           { time: '08:00 – 13:00', title: 'Exhibition Setup', type: 'logistics' },
           { time: '10:00 – 13:00', title: 'Pre-Conference Tour — Loodusmaja "Taru", Tallinn', type: 'tour',
-            note: 'Guided architectural tour of Loodusmaja "Taru" (Estonia\'s largest wooden public building), located at Vesilennuki 12, Kalamaja / Noblessner — a short distance from the main conference venue. The building houses the Estonian Museum of Natural History and agencies of the Ministry of Climate. Design: Kavakava Arhitektid. General contractor: Nordecon. Meeting point: Tallinn Creative Hub.',
+            note: 'TARU — one of Europe’s most ambitious timber construction projects and the largest wooden building in Estonia. Guided tour with PhD Jüri Rass. The building houses the Estonian Museum of Natural History and agencies of the Ministry of Climate. Design: Kavakava Arhitektid. General contractor: Nordecon. Meeting point: Tallinn Creative Hub.',
             photo: true },
-          { time: '13:00 – 13:45', title: 'Registration / Welcome Coffee / Exhibition Opening', type: 'logistics' },
-          { time: '13:45 – 17:45', title: 'Conference Program', type: 'session',
-            note: 'Including refreshment break. Venue: Tallinn Creative Hub (Kultuurikatel).',
-            parallel: [{ topics: [] }, { topics: [] }] },
-          { time: '18:00 – 21:00', title: 'Conference Reception', type: 'social', note: 'Evening networking reception. Venue: Tallinn Creative Hub.' },
+          { time: '13:00 – 13:45', title: 'Registration, Welcome Coffee & Exhibition Opening', type: 'logistics' },
+          { time: '13:45 – 15:45', title: 'Keynote Session — Cauldron Hall', type: 'session',
+            note: 'Plenary session.',
+            items: [
+              { time: '13:45 – 14:00', text: 'Opening by the organizers' },
+              { time: '14:00 – 14:45', text: 'Robotics in woodhouse engineering. PhD Tom Svilans, Royal Danish Academy of Fine Arts, Denmark' },
+              { time: '14:45 – 15:30', text: 'Hygrothermal performance of timber frame building envelope structures. Prof. Juha Vinha, Tampere University, Finland' },
+              { time: '15:30 – 15:45', text: 'Discussion & Questions' },
+            ] },
+          { time: '15:45 – 16:30', title: 'Tea & Coffee Break, Poster Discussion & Exhibition', type: 'logistics' },
+          { time: '16:30 – 18:00', title: 'Parallel Sessions', type: 'session',
+            note: 'Cauldron Hall · Small Hall',
+            parallelLabel: '',
+            parallel: [
+              { name: 'Innovation in architecture · Chair: Anna Tommingas', topics: [
+                '16:30 – 17:00 · Integrated design: new possibilities in timber architecture. Adam Orliski, Bollinger + Grohmann',
+                '17:00 – 17:30 · Innovation in Estonian architecture and construction. Prof. Jürgen Einpaul',
+                '17:30 – 18:00 · How national LCA rules influence the environmental assessment of timber buildings: a comparison with practical examples. Anni Oviir',
+              ] },
+              { name: 'Woodhouse industry · Chair: Liutauras Nekrosius', topics: [
+                '16:30 – 17:00 · General contractor’s experience with timber construction. Lauri Tuulberg, Welement',
+                '17:00 – 17:30 · Timber5G. Prof. Alar Kuusik, Tallinn University of Technology, Estonia',
+                '17:30 – 18:00 · Timber-frame construction: from tradition to the future. Prof. Wolfgang Winter, Vienna University of Technology, Austria',
+              ] },
+            ] },
+          { time: '18:00 – 18:10', title: 'Discussion & Questions, Posters', type: 'logistics' },
+          { time: '18:10 – 22:30', title: 'Aperitif & Conference Dinner — Cauldron Hall', type: 'social' },
         ],
       },
       {
         full: 'Tuesday, 2 February 2027',
         slots: [
-          { time: '08:30 – 09:00', title: 'Registration / Coffee / Exhibition', type: 'logistics' },
-          { time: '09:00 – 16:00', title: 'Conference Program', type: 'session',
-            note: 'Including lunch and coffee break. Venue: Tallinn Creative Hub (Kultuurikatel).',
-            parallel: [{ topics: [] }, { topics: [] }] },
-          { time: '16:00 – 16:30', title: 'Farewell Refreshments', type: 'social' },
+          { time: '08:30 – 09:00', title: 'Welcome Coffee & Opening of the Indoor Exhibition', type: 'logistics' },
+          { time: '09:00 – 10:30', title: 'Parallel Sessions', type: 'session',
+            note: 'Cauldron Hall · Small Hall',
+            parallelLabel: '',
+            parallel: [
+              { name: 'Eurocode 5 design · Chair: Alar Just', topics: [
+                '09:00 – 09:30 · Eurocode 5 – the 2nd Generation. Dr. Jörg Schänzlin, University of Applied Sciences Biberach, Germany',
+                '09:30 – 10:00 · Timber Structures. Dr. Robert Jockwer, TUD Dresden University of Technology, Germany / Tomi Toratti',
+                '10:00 – 10:30 · Connections in Fire. Prof. Dr. Alar Just, Tallinn University of Technology, Estonia; Prof. Dr. Andrea Frangi, ETH Zurich, Switzerland',
+              ] },
+              { name: 'Public buildings · Chair: Antra Viļuma', topics: [
+                '09:00 – 09:30 · From Early CLT Projects to ZEB Laboratory: Timber Construction and Research in Trondheim. PhD Lars Gullbrekken, SINTEF, Norway',
+                '09:30 – 10:00 · Use of Wood in Prisons. Dr. Karin Sandberg, RISE, Sweden',
+                '10:00 – 10:30 · The new moisture safety standard — view of the construction of a timber building. PhD Kristo Kalbe, Tallinn University of Technology, Estonia',
+              ] },
+            ] },
+          { time: '10:30 – 10:45', title: 'Discussion & Questions, Posters', type: 'logistics' },
+          { time: '10:45 – 11:30', title: 'Tea & Coffee Break & Exhibition', type: 'logistics' },
+          { time: '11:30 – 13:10', title: 'Parallel Sessions', type: 'session',
+            note: 'Cauldron Hall · Small Hall',
+            parallelLabel: '',
+            parallel: [
+              { name: 'Fire and water damages · Chair: Alar Just', topics: [
+                '11:30 – 12:00 · The impact of wildfires, their ignition, behaviour and consequences to society. PhD Johan Sjöström, RISE, Sweden',
+                '12:00 – 12:30 · Dealing with the aftermath of a fire. Prof. Robert McNamee, Linnaeus University, Sweden',
+                '12:30 – 13:00 · Insurance cases in wooden buildings: approaches to assessing building damage and its causes. PhD Olof Mundt-Petersen, Swedish Federation of Wood and Furniture Industry / Lund University, Sweden',
+              ] },
+              { name: 'Valorisation of underused wood · Chair: Anna Tommingas', topics: [
+                '11:30 – 12:00 · Residues, demolition wood. PhD Sille Pihkak, Estonian Academy of Arts, Estonia',
+                '12:00 – 12:30 · Puuster. PhD Siim Pikker, University of Tartu, Estonia',
+                '12:30 – 13:00 · Valorisation of underused wood. Prof. Alar Just, Tallinn University of Technology',
+              ] },
+            ] },
+          { time: '13:00 – 13:10', title: 'Discussion & Questions, Posters', type: 'logistics' },
+          { time: '13:10 – 14:00', title: 'Lunch & Exhibition', type: 'logistics' },
+          { time: '14:00 – 16:00', title: 'Plenary Session — Case Study, Cauldron Hall', type: 'session',
+            note: 'Session Chair: Anna Tommingas',
+            items: [
+              { time: '14:00 – 14:30', text: 'The first mass timber high-rise building in Estonia – Tartu mnt 84B. Margit Aule, LUMIA Architects, DMT Insenerid OÜ' },
+              { time: '14:30 – 15:00', text: 'Deep renovation of heritage building. Prof. Targo Kalamees, Tallinn University of Technology; Arch. Karmo Tõra, ROK-Projekt, Estonia' },
+              { time: '15:00 – 15:45', text: 'The rebirth of Notre Dame: roof structure restoration. Gaëtan Genes' },
+              { time: '15:45 – 16:00', text: 'Conclusion and outlook' },
+            ] },
+          { time: '16:30 – 20:00', title: 'Exhibition Dismantling', type: 'logistics' },
         ],
       },
     ],
@@ -392,7 +460,8 @@ const et = {
   program: {
     label: 'Ajakava',
     title: 'Konverentsi programm',
-    sub: 'Kaks päeva ettekandeid, tehnilisi sessioone, näitust ja suhtlemist Tallinn Creative Hubis (Kultuurikatel). Täpne esinejate programm avalikustatakse enne üritust.',
+    sub: 'Kaks päeva ettekandeid, tehnilisi sessioone, näitust ja suhtlemist Tallinn Creative Hubis (Kultuurikatel).',
+    cpd: 'FWBB2027-l osalemine annab 20 CPD (edasise kutsealase arengu) ainepunkti.',
     badge: { session: 'Sessioon', social: 'Seltskondlik', tour: 'Ekskursioon' },
     parallelHeading: 'Paralleelsessioonid',
     parallelTba: 'Teemad täpsustuvad',
@@ -410,23 +479,84 @@ const et = {
         slots: [
           { time: '08:00 – 13:00', title: 'Näituse ülesseadmine', type: 'logistics' },
           { time: '10:00 – 13:00', title: 'Eelkonverentsi ekskursioon — Loodusmaja "Taru", Tallinn', type: 'tour',
-            note: 'Arhitektuurne giidituur Loodusmajas "Taru" (Eesti suurim avalik puithoone) Vesilennuki 12, Kalamaja / Noblessner — konverentsi toimumiskohast lühikese vahemaa kaugusel. Hoones asuvad Eesti Loodusmuuseum ja Kliimaministeeriumi asutused. Projekteerija: Kavakava Arhitektid. Peatöövõtja: Nordecon. Kogunemiskoht: Tallinn Creative Hub.',
+            note: 'TARU — üks Euroopa ambitsioonikamaid puitkonstruktsiooniprojekte ja Eesti suurim puithoone. Giidiga ekskursioon, PhD Jüri Rass. Hoones asuvad Eesti Loodusmuuseum ja Kliimaministeeriumi asutused. Projekteerija: Kavakava Arhitektid. Peatöövõtja: Nordecon. Kogunemiskoht: Tallinn Creative Hub.',
             photo: true },
-          { time: '13:00 – 13:45', title: 'Registreerimine / tervituskohv / näituse avamine', type: 'logistics' },
-          { time: '13:45 – 17:45', title: 'Konverentsiprogramm', type: 'session',
-            note: 'Sisaldab vaheaega. Toimumiskoht: Tallinn Creative Hub (Kultuurikatel).',
-            parallel: [{ topics: [] }, { topics: [] }] },
-          { time: '18:00 – 21:00', title: 'Konverentsi vastuvõtt', type: 'social', note: 'Õhtune võrgustumise vastuvõtt. Toimumiskoht: Tallinn Creative Hub.' },
+          { time: '13:00 – 13:45', title: 'Registreerimine, tervituskohv ja näituse avamine', type: 'logistics' },
+          { time: '13:45 – 15:45', title: 'Põhisessioon — Cauldron Hall', type: 'session',
+            note: 'Pleenaarsessioon.',
+            items: [
+              { time: '13:45 – 14:00', text: 'Avamine korraldajate poolt' },
+              { time: '14:00 – 14:45', text: 'Robootika puitmajaehituses. PhD Tom Svilans, Kuninglik Taani Kunstiakadeemia, Taani' },
+              { time: '14:45 – 15:30', text: 'Puitkarkasshoone välispiirete hügrotermiline käitumine. Prof. Juha Vinha, Tampere Ülikool, Soome' },
+              { time: '15:30 – 15:45', text: 'Diskussioon ja küsimused' },
+            ] },
+          { time: '15:45 – 16:30', title: 'Tee- ja kohvipaus, posterettekanded ja näitus', type: 'logistics' },
+          { time: '16:30 – 18:00', title: 'Paralleelsessioonid', type: 'session',
+            note: 'Cauldron Hall · Small Hall',
+            parallelLabel: '',
+            parallel: [
+              { name: 'Arhitektuuri innovatsioon · Juhataja: Anna Tommingas', topics: [
+                '16:30 – 17:00 · Integreeritud projekteerimine: uued võimalused puitarhitektuuris. Adam Orliski, Bollinger + Grohmann',
+                '17:00 – 17:30 · Innovatsioon Eesti arhitektuuris ja ehituses. Prof. Jürgen Einpaul',
+                '17:30 – 18:00 · Kuidas riiklikud LCA-reeglid mõjutavad puitmajade keskkonnahinnangut: võrdlus praktiliste näidetega. Anni Oviir',
+              ] },
+              { name: 'Puitmajatööstus · Juhataja: Liutauras Nekrosius', topics: [
+                '16:30 – 17:00 · Peatöövõtja kogemus puitkonstruktsioonidega. Lauri Tuulberg, Welement',
+                '17:00 – 17:30 · Timber5G. Prof. Alar Kuusik, Tallinna Tehnikaülikool, Eesti',
+                '17:30 – 18:00 · Puitkarkass-ehitus: traditsioonist tulevikku. Prof. Wolfgang Winter, Viini Tehnikaülikool, Austria',
+              ] },
+            ] },
+          { time: '18:00 – 18:10', title: 'Diskussioon ja küsimused, posterid', type: 'logistics' },
+          { time: '18:10 – 22:30', title: 'Aperitiiv ja konverentsiõhtusöök — Cauldron Hall', type: 'social' },
         ],
       },
       {
         full: 'Teisipäev, 2. veebruar 2027',
         slots: [
-          { time: '08:30 – 09:00', title: 'Registreerimine / kohv / näitus', type: 'logistics' },
-          { time: '09:00 – 16:00', title: 'Konverentsiprogramm', type: 'session',
-            note: 'Sisaldab lõunasööki ja kohvipausi. Toimumiskoht: Tallinn Creative Hub (Kultuurikatel).',
-            parallel: [{ topics: [] }, { topics: [] }] },
-          { time: '16:00 – 16:30', title: 'Hüvastijätuootus', type: 'social' },
+          { time: '08:30 – 09:00', title: 'Tervituskohv ja sisenäituse avamine', type: 'logistics' },
+          { time: '09:00 – 10:30', title: 'Paralleelsessioonid', type: 'session',
+            note: 'Cauldron Hall · Small Hall',
+            parallelLabel: '',
+            parallel: [
+              { name: 'Eurokoodeks 5 projekteerimine · Juhataja: Alar Just', topics: [
+                '09:00 – 09:30 · Eurokoodeks 5 – 2. põlvkond. Dr. Jörg Schänzlin, Biberachi Rakenduskõrgkool, Saksamaa',
+                '09:30 – 10:00 · Puitkonstruktsioonid. Dr. Robert Jockwer, TUD Dresdeni Tehnikaülikool, Saksamaa / Tomi Toratti',
+                '10:00 – 10:30 · Ühendused tules. Prof. Dr. Alar Just, Tallinna Tehnikaülikool, Eesti; Prof. Dr. Andrea Frangi, ETH Zürich, Šveits',
+              ] },
+              { name: 'Avalikud hooned · Juhataja: Antra Viļuma', topics: [
+                '09:00 – 09:30 · Varajastest CLT-projektidest ZEB laborini: puitkonstruktsioonid ja teadustöö Trondheimis. PhD Lars Gullbrekken, SINTEF, Norra',
+                '09:30 – 10:00 · Puidu kasutamine vanglates. Dr. Karin Sandberg, RISE, Rootsi',
+                '10:00 – 10:30 · Uus niiskusohutuse standard — vaade puithoone ehitamisele. PhD Kristo Kalbe, Tallinna Tehnikaülikool, Eesti',
+              ] },
+            ] },
+          { time: '10:30 – 10:45', title: 'Diskussioon ja küsimused, posterid', type: 'logistics' },
+          { time: '10:45 – 11:30', title: 'Tee- ja kohvipaus ning näitus', type: 'logistics' },
+          { time: '11:30 – 13:10', title: 'Paralleelsessioonid', type: 'session',
+            note: 'Cauldron Hall · Small Hall',
+            parallelLabel: '',
+            parallel: [
+              { name: 'Tule- ja veekahjustused · Juhataja: Alar Just', topics: [
+                '11:30 – 12:00 · Metsapõlengute mõju, süttimine, käitumine ja tagajärjed ühiskonnale. PhD Johan Sjöström, RISE, Rootsi',
+                '12:00 – 12:30 · Tulekahju tagajärgedega tegelemine. Prof. Robert McNamee, Linnaeuse Ülikool, Rootsi',
+                '12:30 – 13:00 · Kindlustusjuhtumid puithoonetes: lähenemised hoonekahjustuste hindamisele ja nende põhjustele. PhD Olof Mundt-Petersen, Rootsi Puidu- ja Mööblitööstuse Liit / Lundi Ülikool, Rootsi',
+              ] },
+              { name: 'Alakasutatud puidu väärindamine · Juhataja: Anna Tommingas', topics: [
+                '11:30 – 12:00 · Jäägid, lammutuspuit. PhD Sille Pihkak, Eesti Kunstiakadeemia, Eesti',
+                '12:00 – 12:30 · Puuster. PhD Siim Pikker, Tartu Ülikool, Eesti',
+                '12:30 – 13:00 · Alakasutatud puidu väärindamine. Prof. Alar Just, Tallinna Tehnikaülikool',
+              ] },
+            ] },
+          { time: '13:00 – 13:10', title: 'Diskussioon ja küsimused, posterid', type: 'logistics' },
+          { time: '13:10 – 14:00', title: 'Lõunasöök ja näitus', type: 'logistics' },
+          { time: '14:00 – 16:00', title: 'Pleenaarsessioon — juhtumiuuring, Cauldron Hall', type: 'session',
+            note: 'Sessiooni juhataja: Anna Tommingas',
+            items: [
+              { time: '14:00 – 14:30', text: 'Esimene massiivpuidust kõrghoone Eestis – Tartu mnt 84B. Margit Aule, LUMIA Architects, DMT Insenerid OÜ' },
+              { time: '14:30 – 15:00', text: 'Pärandhoone süvarenoveerimine. Prof. Targo Kalamees, Tallinna Tehnikaülikool; Arh. Karmo Tõra, ROK-Projekt, Eesti' },
+              { time: '15:00 – 15:45', text: 'Notre Dame’i taassünd: katusekonstruktsiooni taastamine. Gaëtan Genes' },
+              { time: '15:45 – 16:00', text: 'Kokkuvõte ja edasised väljavaated' },
+            ] },
+          { time: '16:30 – 20:00', title: 'Näituse lammutamine', type: 'logistics' },
         ],
       },
     ],
@@ -633,7 +763,21 @@ const et = {
   },
 };
 
-const CONTENT = { en, et };
+/* Merge the editable content (JSON, managed via CMS) over the built-in defaults.
+   - plain values / arrays are replaced by the editable value when present
+   - nested objects are merged field by field, so unspecified keys fall back */
+function deepMerge(base, override) {
+  if (override === undefined) return base;
+  if (Array.isArray(base) || Array.isArray(override)) return override;
+  if (base && override && typeof base === 'object' && typeof override === 'object') {
+    const out = { ...base };
+    for (const key of Object.keys(override)) out[key] = deepMerge(base[key], override[key]);
+    return out;
+  }
+  return override;
+}
+
+const CONTENT = { en: deepMerge(en, enContent), et: deepMerge(et, etContent) };
 
 const LanguageContext = createContext(null);
 
