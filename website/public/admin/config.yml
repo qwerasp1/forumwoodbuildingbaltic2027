@@ -106,7 +106,17 @@ collections:
             widget: object
             fields:
               - { label: Intro, name: sub, widget: text }
-              - { label: Topics, name: topics, widget: list, field: { label: Topic, name: topic, widget: string } }
+              - label: People
+                name: people
+                widget: list
+                fields:
+                  - { label: Name, name: name, widget: string }
+                  - { label: Title / role, name: title, widget: string, required: false }
+                  - { label: Organisation, name: org, widget: string, required: false }
+                  - { label: E-mail, name: email, widget: string, required: false }
+                  - { label: Photo, name: photo, widget: image, required: false }
+                  - { label: Photo crop (advanced), name: photoPos, widget: string, required: false }
+                  - { label: Talk title, name: topic, widget: text }
           - label: Exhibition
             name: exhibition
             widget: object
@@ -217,7 +227,17 @@ collections:
             widget: object
             fields:
               - { label: Sissejuhatus, name: sub, widget: text }
-              - { label: Teemad, name: topics, widget: list, field: { label: Teema, name: topic, widget: string } }
+              - label: Esinejad
+                name: people
+                widget: list
+                fields:
+                  - { label: Nimi, name: name, widget: string }
+                  - { label: Amet / roll, name: title, widget: string, required: false }
+                  - { label: Organisatsioon, name: org, widget: string, required: false }
+                  - { label: E-post, name: email, widget: string, required: false }
+                  - { label: Foto, name: photo, widget: image, required: false }
+                  - { label: Foto lõikamine (edasijõudnutele), name: photoPos, widget: string, required: false }
+                  - { label: Ettekande pealkiri, name: topic, widget: text }
           - label: Näitus
             name: exhibition
             widget: object

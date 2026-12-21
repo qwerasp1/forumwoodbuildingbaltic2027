@@ -75,7 +75,7 @@
               {
                 "name": "Innovation in architecture · Chair: Anna Tommingas",
                 "topics": [
-                  "16:30 – 17:00 · Integrated design: new possibilities in timber architecture. Adam Orliski, Bollinger + Grohmann",
+                  "16:30 – 17:00 · Integrated design: new possibilities in timber architecture. Adam Orlinski, Bollinger + Grohmann",
                   "17:00 – 17:30 · Innovation in Estonian architecture and construction. Prof. Jürgen Einpaul",
                   "17:30 – 18:00 · How national LCA rules influence the environmental assessment of timber buildings: a comparison with practical examples. Anni Oviir"
                 ]
@@ -128,7 +128,7 @@
               {
                 "name": "Public buildings · Chair: Antra Viļuma",
                 "topics": [
-                  "09:00 – 09:30 · From Early CLT Projects to ZEB Laboratory: Timber Construction and Research in Trondheim. PhD Lars Gullbrekken, SINTEF, Norway",
+                  "09:00 – 09:30 · From Early CLT Projects in Trondheim to Moisture-Safe Construction. PhD Lars Gullbrekken, SINTEF, Norway",
                   "09:30 – 10:00 · Use of Wood in Prisons. Dr. Karin Sandberg, RISE, Sweden",
                   "10:00 – 10:30 · The new moisture safety standard — view of the construction of a timber building. PhD Kristo Kalbe, Tallinn University of Technology, Estonia"
                 ]
@@ -163,8 +163,8 @@
               {
                 "name": "Valorisation of underused wood · Chair: Anna Tommingas",
                 "topics": [
-                  "11:30 – 12:00 · Residues, demolition wood. PhD Sille Pihkak, Estonian Academy of Arts, Estonia",
-                  "12:00 – 12:30 · Puuster. PhD Siim Pikker, University of Tartu, Estonia",
+                  "11:30 – 12:00 · Residues, demolition wood. PhD Sille Pihlak, Estonian Academy of Arts, Estonia",
+                  "12:00 – 12:30 · PUUSTER. PhD Siim Pikker, University of Tartu, Estonia",
                   "12:30 – 13:00 · Valorisation of underused wood. Prof. Alar Just, Tallinn University of Technology"
                 ]
               }
@@ -215,10 +215,120 @@
   },
   "speakers": {
     "sub": "The full speaker lineup will be announced in due course. Below are confirmed keynote speakers.",
-    "topics": [
-      "Integrated Design in Timber Construction",
-      "Innovation in Wood Building Technology",
-      "Sustainable Timber Architecture"
+    "people": [
+      {
+        "name": "Adam Orlinski",
+        "title": "Architect, Design Technology",
+        "org": "Bollinger + Grohmann",
+        "email": "aorlinski@bollinger-grohmann.at",
+        "photo": "/uploads/adam-orlinski.jpg",
+        "topic": "Integrated design: new possibilities in timber architecture"
+      },
+      {
+        "name": "Prof. Jürgen Einpaul",
+        "title": "Architect",
+        "org": "",
+        "email": "jurgen.einpaul@taltech.ee",
+        "photo": "/uploads/jurgen-einpaul.jpg",
+        "topic": "Innovation in Estonian architecture and construction"
+      },
+      {
+        "name": "Anni Oviir",
+        "title": "",
+        "org": "",
+        "email": "anni@lodestellar.com",
+        "photo": "/uploads/anni-oviir.png",
+        "topic": "How national LCA rules influence the environmental assessment of timber buildings: a comparison with practical examples"
+      },
+      {
+        "name": "Prof. Ahto Kangur",
+        "title": "",
+        "org": "Estonian University of Life Sciences",
+        "email": "ahto.kangur@emu.ee",
+        "photo": "/uploads/ahto-kangur.jpeg",
+        "topic": "Potential resources in Estonian forests"
+      },
+      {
+        "name": "PhD Sille Pihlak",
+        "title": "",
+        "org": "Estonian Academy of Arts",
+        "email": "sille.pihlak@artun.ee",
+        "photo": "/uploads/sille-pihlak.jpg",
+        "topic": "Residues, demolition wood"
+      },
+      {
+        "name": "PhD Siim Pikker",
+        "title": "",
+        "org": "University of Tartu",
+        "email": "siim.pikker@ut.ee",
+        "photo": "/uploads/siim-pikker.png",
+        "topic": "PUUSTER"
+      },
+      {
+        "name": "Margit Aule",
+        "title": "",
+        "org": "LUMIA Architects, DMT Insenerid OÜ",
+        "email": "margit@lumia.ee",
+        "photo": "/uploads/margit-aule.png",
+        "topic": "The first mass timber high-rise building in Estonia – Tartu mnt 84B"
+      },
+      {
+        "name": "Prof. Juha Vinha",
+        "title": "",
+        "org": "Tampere University",
+        "email": "juha.vinha@tuni.fi",
+        "photo": "/uploads/juha-vinha.jpg",
+        "topic": "Hygrothermal performance of timber frame building envelope structures"
+      },
+      {
+        "name": "Lauri Tuulberg",
+        "title": "",
+        "org": "Welement",
+        "email": "",
+        "photo": "/uploads/lauri-tuulberg.png",
+        "topic": "General contractor’s experience with timber construction"
+      },
+      {
+        "name": "PhD Lars Gullbrekken",
+        "title": "",
+        "org": "SINTEF",
+        "email": "lars.gullbrekken@sintef.no",
+        "photo": "/uploads/lars-gullbrekken.jpg",
+        "topic": "From Early CLT Projects in Trondheim to Moisture-Safe Construction"
+      },
+      {
+        "name": "PhD Kristo Kalbe",
+        "title": "",
+        "org": "Tallinn University of Technology",
+        "email": "kristo.kalbe@taltech.ee",
+        "photo": "/uploads/kristo-kalbe.webp",
+        "topic": "The new moisture safety standard — view of the construction of a timber building"
+      },
+      {
+        "name": "PhD Olof Mundt-Petersen",
+        "title": "",
+        "org": "Swedish Federation of Wood and Furniture Industry / Lund University",
+        "email": "olof.mundt.petersen@tmf.se",
+        "photo": "/uploads/olof-mundt-petersen.jpeg",
+        "topic": "Insurance cases in wooden buildings: approaches to assessing building damage and its causes"
+      },
+      {
+        "name": "Prof. Targo Kalamees",
+        "title": "",
+        "org": "Tallinn University of Technology",
+        "email": "",
+        "photo": "/uploads/targo-kalamees.jpg",
+        "photoPos": "center 25%",
+        "topic": "Deep renovation of heritage building"
+      },
+      {
+        "name": "Arch. Karmo Tõra",
+        "title": "",
+        "org": "ROK-Projekt",
+        "email": "karmo@rokprojekt.ee",
+        "photo": "/uploads/karmo-tora.jpeg",
+        "topic": "Deep renovation of heritage building"
+      }
     ]
   },
   "exhibition": {

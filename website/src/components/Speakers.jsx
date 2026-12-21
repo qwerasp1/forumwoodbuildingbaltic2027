@@ -14,17 +14,36 @@ export default function Speakers() {
         <p className="speakers__sub">{S.sub}</p>
 
         <div className="speakers__grid">
-          {S.topics.map(topic => (
-            <div key={topic} className="speakers__card glass">
+          {S.people.map(p => (
+            <div key={p.name} className="speakers__card glass">
               <div className="speakers__photo-wrap">
-                <div className="speakers__photo-placeholder">
-                  <span className="speakers__initials">{S.initials}</span>
-                </div>
+                {p.photo ? (
+                  <img
+                    className="speakers__photo"
+                    src={p.photo}
+                    alt={p.name}
+                    loading="lazy"
+                    style={p.photoPos ? { objectPosition: p.photoPos } : undefined}
+                  />
+                ) : (
+                  <div className="speakers__photo-placeholder">
+                    <span className="speakers__initials">
+                      {p.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
+                    </span>
+                  </div>
+                )}
               </div>
               <div className="speakers__info">
-                <p className="speakers__name">{S.name}</p>
-                <p className="speakers__affil">{S.role} &mdash; {S.affiliation}</p>
-                <p className="speakers__topic">{topic}</p>
+                <p className="speakers__name">{p.name}</p>
+                {(p.title || p.org) && (
+                  <p className="speakers__affil">
+                    {[p.title, p.org].filter(Boolean).join(' — ')}
+                  </p>
+                )}
+                {p.email && (
+                  <a href={`mailto:${p.email}`} className="speakers__email">{p.email}</a>
+                )}
+                <p className="speakers__topic">{p.topic}</p>
               </div>
             </div>
           ))}
