@@ -166,6 +166,19 @@
   max-width: 44px;
 }
 
+/* Industry partners block — same tiering as the Exhibition strip */
+.hero__partners-industry {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.hero__partners-group { margin-top: 1rem; }
+/* Premium logos a little larger and full strength, regular partners smaller and muted */
+.hero__partner-logo--premium { opacity: 0.85; }
+.hero__partner-logo--premium img { height: 42px; max-width: 150px; }
+.hero__partner-logo--partner { opacity: 0.45; }
+.hero__partner-logo--partner img { height: 21px; max-width: 80px; }
+
 /* Add to Calendar */
 .hero__cal {
   position: relative;

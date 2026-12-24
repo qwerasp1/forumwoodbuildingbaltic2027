@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useLang, PARTNERS, REGISTRATION_URL } from '../i18n';
+import { useLang, PARTNERS, INDUSTRY_PARTNERS, REGISTRATION_URL } from '../i18n';
 import './Hero.css';
 
 export default function Hero() {
@@ -120,15 +120,40 @@ export default function Hero() {
 
       {/* ===== Partners strip ===== */}
       <div className="hero__partners">
-        <div className="container hero__partners-inner">
-          <span className="label label--muted">{H.partnersLabel}</span>
-          <div className="hero__partners-logos">
-            {PARTNERS.map(({ id, name, url, logo, square }) => (
-              <a key={id} href={url} target="_blank" rel="noopener noreferrer"
-                className={`hero__partner-logo${square ? ' hero__partner-logo--square' : ''}`} title={name}>
-                <img src={logo} alt={name} />
-              </a>
-            ))}
+        <div className="container">
+          <div className="hero__partners-inner">
+            <span className="label label--muted">{H.partnersLabel}</span>
+            <div className="hero__partners-logos">
+              {PARTNERS.map(({ id, name, url, logo, square }) => (
+                <a key={id} href={url} target="_blank" rel="noopener noreferrer"
+                  className={`hero__partner-logo${square ? ' hero__partner-logo--square' : ''}`} title={name}>
+                  <img src={logo} alt={name} />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Industry partners — Forum Wood series partners (not conference-exclusive) */}
+          <div className="hero__partners-industry">
+            <div className="hero__partners-group">
+              <div className="hero__partners-logos">
+                {INDUSTRY_PARTNERS.filter(p => p.tier === 'premium').map(({ id, name, logo }) => (
+                  <span key={id} className="hero__partner-logo hero__partner-logo--premium" title={name}>
+                    <img src={logo} alt={name} />
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="hero__partners-group">
+              <div className="hero__partners-logos">
+                {INDUSTRY_PARTNERS.filter(p => p.tier === 'partner').map(({ id, name, logo }) => (
+                  <span key={id} className="hero__partner-logo hero__partner-logo--partner" title={name}>
+                    <img src={logo} alt={name} />
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
