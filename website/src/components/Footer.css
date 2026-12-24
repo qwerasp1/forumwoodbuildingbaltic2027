@@ -35,6 +35,15 @@
   max-width: 38px;
 }
 
+/* Industry partners bar — Forum Wood series partners, same tiering as the
+   Exhibition "Industry Partners" strip (premium larger, regular partners smaller) */
+.footer__partners-bar--secondary { border-top: none; }
+.footer__logos--industry { gap: 1.75rem 2.75rem; }
+.footer__logo-link--premium { opacity: 0.85; }
+.footer__logo-link--premium img { height: 42px; max-width: 150px; }
+.footer__logo-link--partner { opacity: 0.45; }
+.footer__logo-link--partner img { height: 21px; max-width: 80px; }
+
 /* Dark main footer */
 .footer__main { background: var(--ink); }
 .footer__main-inner {

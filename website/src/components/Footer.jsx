@@ -1,4 +1,4 @@
-import { useLang, PARTNERS } from '../i18n';
+import { useLang, PARTNERS, INDUSTRY_PARTNERS } from '../i18n';
 import './Footer.css';
 
 const CONFERENCE_LINKS = ['about', 'program', 'speakers', 'exhibition', 'registration'];
@@ -21,6 +21,20 @@ export default function Footer() {
                 className="footer__logo-link" title={name}>
                 <img src={logo} alt={name} className={square ? 'footer__logo--square' : ''} />
               </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Industry partners bar — Forum Wood series partners (not conference-exclusive) */}
+      <div className="footer__partners-bar footer__partners-bar--secondary">
+        <div className="container footer__partners-inner">
+          <span className="label label--muted">{c.exhibition.industryPartnersLabel}</span>
+          <div className="footer__logos footer__logos--industry">
+            {INDUSTRY_PARTNERS.map(({ id, name, logo, tier }) => (
+              <span key={id} className={`footer__logo-link footer__logo-link--${tier}`} title={name}>
+                <img src={logo} alt={name} />
+              </span>
             ))}
           </div>
         </div>

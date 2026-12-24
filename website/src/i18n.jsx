@@ -21,6 +21,22 @@ export const PARTNERS = [
   { id: 'tallinn',      name: 'City of Tallinn',                  url: 'https://www.visittallinn.ee/eng', logo: '/tallinn_logo.png',                          square: false },
 ];
 
+/* Industry partners — Forum Wood series partners (not exclusive to this
+   conference). Shown once, in the Exhibition section. `tier` controls the
+   logo size: `premium` renders a little larger than a regular `partner`. */
+export const INDUSTRY_PARTNERS = [
+  { id: 'binderholz', name: 'Binderholz',               logo: '/binderholz.jpg',     tier: 'premium' },
+  { id: 'egger',      name: 'Egger',                    logo: '/egger.jpg',          tier: 'premium' },
+  { id: 'fermacell',  name: 'James Hardie (fermacell)', logo: '/fermacell.jpg',      tier: 'premium' },
+  { id: 'isocell',    name: 'ISOCELL',                  logo: '/isocell.png',        tier: 'premium' },
+  { id: 'knauf',      name: 'Knauf',                    logo: '/knauf.svg',          tier: 'premium' },
+  { id: 'proclima',   name: 'Moll (pro clima)',         logo: '/moll-pro-clima.jpg', tier: 'premium' },
+  { id: 'rothoblaas', name: 'Rotho Blaas',              logo: '/rothoblaas.svg',     tier: 'premium' },
+  { id: 'steico',     name: 'STEICO',                   logo: '/steico.svg',         tier: 'premium' },
+  { id: 'pitzl',      name: 'Pitzl',                    logo: '/pitzl.jpg',          tier: 'partner' },
+  { id: 'swg',        name: 'SWG',                      logo: '/swg.svg',            tier: 'partner' },
+];
+
 /* Registration price matrix (currency values are language-independent).
    Category labels live in `registration.categories`, keyed by the same id. */
 export const PRICE_ROWS = [
@@ -335,6 +351,9 @@ const en = {
       { name: 'Exhibitor Information — Set-up & Dismantling', url: '/exhibitor-information-2027.pdf' },
     ],
     packagesLabel: 'Exhibitor & Sponsor Packages',
+    industryPartnersLabel: 'Industry Partners',
+    industryPartnersPremium: 'Premium Partners',
+    industryPartnersPartners: 'Partners',
     packagesTitle: 'Three Ways to Take Part',
     packagesSub: 'All prices are net in EUR; local taxes (e.g. VAT) will be added where applicable.',
     packagesColumns: ['Sponsor', 'Exhibitor', 'Infodesk'],
@@ -788,6 +807,9 @@ const et = {
       { name: 'Näitaja info — ülesseadmine ja mahavõtmine', url: '/exhibitor-information-2027.pdf' },
     ],
     packagesLabel: 'Näitaja ja sponsori paketid',
+    industryPartnersLabel: 'Tööstuspartnerid',
+    industryPartnersPremium: 'Premium-partnerid',
+    industryPartnersPartners: 'Partnerid',
     packagesTitle: 'Kolm võimalust osaleda',
     packagesSub: 'Kõik hinnad on netohinnad eurodes; kohalikud maksud (nt käibemaks) lisanduvad, kui need kohalduvad.',
     packagesColumns: ['Sponsor', 'Näitaja', 'Infolaud'],

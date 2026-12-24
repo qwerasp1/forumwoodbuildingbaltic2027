@@ -1,4 +1,4 @@
-import { useLang } from '../i18n';
+import { useLang, INDUSTRY_PARTNERS } from '../i18n';
 import './Exhibition.css';
 
 const ArrowIcon = () => (
@@ -125,6 +125,33 @@ export default function Exhibition() {
             </table>
           </div>
           <p className="exh__footnote">{E.packagesFootnote}</p>
+        </div>
+
+        {/* Industry partners — Forum Wood series partners (not conference-exclusive) */}
+        <div className="exh__partners">
+          <span className="label">{E.industryPartnersLabel}</span>
+
+          <div className="exh__partners-group">
+            <span className="exh__partners-tier">{E.industryPartnersPremium}</span>
+            <div className="exh__partners-row">
+              {INDUSTRY_PARTNERS.filter(p => p.tier === 'premium').map(({ id, name, logo }) => (
+                <span key={id} className="exh__partner-logo exh__partner-logo--premium" title={name}>
+                  <img src={logo} alt={name} />
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="exh__partners-group">
+            <span className="exh__partners-tier">{E.industryPartnersPartners}</span>
+            <div className="exh__partners-row">
+              {INDUSTRY_PARTNERS.filter(p => p.tier === 'partner').map(({ id, name, logo }) => (
+                <span key={id} className="exh__partner-logo exh__partner-logo--partner" title={name}>
+                  <img src={logo} alt={name} />
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Exhibitor practical information */}

@@ -162,6 +162,41 @@
   margin-top: 0.75rem;
 }
 
+/* Industry partners — Forum Wood series partners (not conference-exclusive) */
+.exh__partners { margin-top: 3.5rem; }
+.exh__partners-group { margin-top: 1.5rem; }
+.exh__partners-tier {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.85rem;
+}
+.exh__partners-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 3rem;
+}
+.exh__partner-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity var(--t);
+}
+.exh__partner-logo:hover { opacity: 1; }
+.exh__partner-logo img { width: auto; object-fit: contain; display: block; }
+
+/* Premium partners — featured: noticeably larger and full strength */
+.exh__partner-logo--premium { opacity: 0.9; }
+.exh__partner-logo--premium img { height: 58px; max-width: 200px; }
+
+/* Regular partners — clearly smaller and more muted */
+.exh__partner-logo--partner { opacity: 0.5; }
+.exh__partner-logo--partner img { height: 28px; max-width: 104px; }
+
 /* Exhibitor practical information */
 .exh__info { margin-top: 3.5rem; }
 .exh__info-list { display: flex; flex-direction: column; margin-top: 1.25rem; max-width: 760px; }
